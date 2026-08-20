@@ -1,0 +1,28 @@
+{
+  "name": "playwright-test-automation",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:tags": "cucumber-js --tags",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "report": "node src/utils/generate-report.js",
+    "test:and:report": "cucumber-js && node src/utils/generate-report.js",
+    "playwright:install": "playwright install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.2.1",
+    "@cucumber/pretty-formatter": "^4.0.1",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "cross-env": "^10.1.0",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
