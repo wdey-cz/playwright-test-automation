@@ -68,7 +68,6 @@ export class DashboardPage {
       const goControl = goControls.nth(index);
       if (await goControl.isVisible()) {
         await goControl.click();
-        await this.page.waitForTimeout(20000);
         return;
       }
     }

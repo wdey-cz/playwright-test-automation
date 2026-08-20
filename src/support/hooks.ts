@@ -32,6 +32,7 @@ After(async function (this: PlaywrightWorld, scenario) {
     this.attach(screenshot, 'image/png');
   }
 
+  await this.page.waitForTimeout(20000);
   await this.page.close();
   await this.context.close();
 });
