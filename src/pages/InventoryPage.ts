@@ -36,8 +36,7 @@ export class DashboardPage {
   }
 
   async selectSite(siteName: string): Promise<void> {
-    // If the site dialog is no longer visible the site was already pre-selected — skip
-    if (!(await this.isSiteSelectionVisible())) return;
+    await this.actions.waitForSelector(this.selectSiteDialog, 15000);
 
     // Open and filter the searchable combobox
     await this.actions.click(this.selectSiteDropdown);
@@ -53,6 +52,28 @@ export class DashboardPage {
 
   async isLoggedIn(): Promise<boolean> {
     return this.page.url().includes('qa.vaticahealth-labs.com/well365');
+  }
+
+  async selectAllVisits(): Promise<void> {
+    const viewDropdown = this.page.locator('select:has(option#view-1)');
+    await viewDropdown.waitFor({ state: 'visible', timeout: 15000 });
+    await viewDropdown.selectOption({ label: 'All Visits' });
+
+    const goControls = this.page.locator(
+      'button:has-text("Go"), [role="button"]:has-text("Go"), input[value="Go"]',
+    );
+    await goControls.first().waitFor({ state: 'attached', timeout: 15000 });
+
+    for (let index = 0; index < await goControls.count(); index += 1) {
+      const goControl = goControls.nth(index);
+      if (await goControl.isVisible()) {
+        await goControl.click();
+        await this.page.waitForTimeout(20000);
+        return;
+      }
+    }
+
+    throw new Error('Visible Go control was not found after selecting All Visits');
   }
 
   async getCurrentUrl(): Promise<string> {

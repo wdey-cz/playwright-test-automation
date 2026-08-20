@@ -13,16 +13,20 @@ Feature: Well365 Login and Site Selection
 
   Scenario: Login and select QA Standard Site
     When I select site "QA Standard Site"
+    And I select all visits
     Then I should be logged into the dashboard
 
   Scenario: Login and select QA Plus Site
     When I select site "QA Plus Site"
+    And I select all visits
     Then I should be logged into the dashboard
 
   Scenario: Login and select QA Commercial Site
     When I select site "QA Commercial Site"
+    And I select all visits
     Then I should be logged into the dashboard
 
   Scenario: Login and select QA Medicare Site
     When I select site "QA (Medicare+Commercial+Medicaid) Site"
+    And I select all visits
     Then I should be logged into the dashboard

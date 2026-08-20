@@ -46,6 +46,11 @@ When('I select site {string}', async function (this: PlaywrightWorld, siteName: 
   await dashboard.selectSite(siteName);
 });
 
+When('I select all visits', async function (this: PlaywrightWorld) {
+  const dashboard = new DashboardPage(this.page);
+  await dashboard.selectAllVisits();
+});
+
 Then('I should be logged into the dashboard', async function (this: PlaywrightWorld) {
   const dashboard = new DashboardPage(this.page);
   expect(await dashboard.isLoggedIn()).toBe(true);
