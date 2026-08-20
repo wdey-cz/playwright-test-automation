@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { Actions } from '../support/helpers/actions';
+import { Actions } from '../../support/helpers/actions';
 
 export class LoginPage {
   private readonly emailInput = 'input[name="username"]';

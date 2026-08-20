@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { Actions } from '../support/helpers/actions';
+import { Actions } from '../../support/helpers/actions';
 
 export class DashboardPage {
   private readonly selectSiteDialog = 'h4:has-text("Select Site")';

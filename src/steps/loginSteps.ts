@@ -1,8 +1,8 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PlaywrightWorld } from '../support/world';
-import { LoginPage } from '../pages/LoginPage';
-import { DashboardPage } from '../pages/InventoryPage';
+import { LoginPage } from '../pages/well365/LoginPage';
+import { DashboardPage } from '../pages/well365/InventoryPage';
 
 Given('I navigate to the Well365 login page', async function (this: PlaywrightWorld) {
   const loginPage = new LoginPage(this.page);
