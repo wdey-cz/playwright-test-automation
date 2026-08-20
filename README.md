@@ -22,6 +22,8 @@ playwright-test-automation/
 │   ├── steps/             # Step definitions (TypeScript)
 │   ├── pages/             # Page Object Model classes by project
 │   ├── support/
+│   │   ├── helpers/
+│   │   │   └── actions.ts # Shared Playwright actions
 │   │   ├── world.ts       # Custom World and parallel worker data
 │   │   └── hooks.ts       # Browser lifecycle and scenario cleanup
 │   └── utils/
