@@ -14,14 +14,19 @@ UI test automation framework using **Playwright** with **TypeScript** and **Cucu
 ```
 playwright-test-automation/
 ├── src/
-│   ├── features/          # Cucumber .feature files (Gherkin scenarios)
+│   ├── features/
+│   │   ├── compass/       # Compass feature files
+│   │   ├── orion/         # Orion feature files
+│   │   ├── pegasus/       # Pegasus feature files
+│   │   └── well365/       # Well365 feature files
 │   ├── steps/             # Step definitions (TypeScript)
-│   ├── pages/             # Page Object Model classes
+│   ├── pages/             # Page Object Model classes by project
 │   ├── support/
-│   │   ├── world.ts       # Custom World (holds browser/page instances)
-│   │   └── hooks.ts       # Before/After hooks (browser lifecycle)
+│   │   ├── world.ts       # Custom World and parallel worker data
+│   │   └── hooks.ts       # Browser lifecycle and scenario cleanup
 │   └── utils/
-│       └── generate-report.js  # HTML report generator
+│       ├── generate-report.js       # HTML report generator
+│       └── run-tests-and-report.js  # Runs Cucumber and then creates the report
 ├── reports/               # Generated test reports (after running tests)
 ├── cucumber.js            # Cucumber configuration
 ├── playwright.config.ts   # Playwright configuration
@@ -48,15 +53,21 @@ npm run playwright:install
 |---|---|
 | `npm test` | Run all Cucumber scenarios (headless) |
 | `npm run test:headed` | Run with visible browser |
+| `$env:PARALLEL='6'; npm test` | Run headless scenarios with six parallel workers |
+| `$env:PARALLEL='6'; npm run test:headed` | Run headed scenarios with six parallel workers |
 | `npm run test:tags -- "@smoke"` | Run scenarios tagged with `@smoke` |
 | `npm run report` | Generate HTML report from last run |
-| `npm run test:and:report` | Run tests then generate report |
+| `npm run test:and:report` | Run tests and generate the report afterward |
+
+The test runner generates the HTML report after Cucumber completes, including when scenarios fail. The Cucumber JSON output is written to `reports/cucumber-report.json`, and the HTML report is written to `reports/html-report/index.html`.
+
+Each scenario creates a new browser context. Failed scenarios attach a screenshot to the Cucumber result, and the `After` hook waits 20 seconds before closing the page and context.
 
 ## Writing Tests
 
 ### 1. Create a feature file
 
-Add `.feature` files under `src/features/`:
+Add `.feature` files under the appropriate project folder, for example `src/features/well365/`:
 
 ```gherkin
 Feature: My Feature
