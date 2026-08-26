@@ -2,6 +2,11 @@
 
 This repo is a BDD test automation suite using **Playwright** + **Cucumber.js** + **TypeScript** for multiple applications: `compass`, `orion`, `well365`, `pegasus`. Follow these conventions exactly when adding or modifying tests.
 
+## MCP prerequisite
+
+- Before creating or modifying any test case automation, start the configured Playwright MCP server in VS Code and use it to inspect the target application and verify selectors or behavior.
+- If the MCP server is unavailable or no server is configured, stop and ask for it to be started before continuing with new automation.
+
 ## Architecture
 
 ```
