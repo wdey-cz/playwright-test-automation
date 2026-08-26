@@ -65,3 +65,9 @@ Path aliases are configured in `tsconfig.json`: `@pages/*`, `@support/*`, `@util
 
 - `strict` mode is on — avoid `any`, keep return types explicit on public methods.
 - No ESLint/Prettier config exists yet; match the existing code's formatting (2-space indent, single quotes, semicolons, `async/await` over `.then()`).
+
+## Azure DevOps test case import
+
+- `src/utils/ado/adoClient.ts` and `src/utils/ado/importTestCases.ts` pull Test Cases from an Azure DevOps Test Plan via REST and scaffold `.feature` files under `src/features/{app}/{suite}.ado-imported.feature`.
+- Run via `npm run ado:import -- --app <compass|orion|well365|pegasus>`; credentials come from `.env` (`ADO_ORG`, `ADO_PROJECT`, `ADO_PAT`, `ADO_PLAN_ID`), see `.env.example`.
+- Generated scenarios are a raw starting point (imported `Given/And/Then` text mirrors ADO step text) — always rewrite them to reuse/extend real step definitions and follow the feature file conventions above before treating them as real tests.

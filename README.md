@@ -115,3 +115,29 @@ export class MyPage {
 After running tests, HTML reports are generated in `reports/html-report/index.html`.
 
 Screenshots are automatically attached to the report on test failure.
+
+## Importing Test Cases from Azure DevOps
+
+Test Cases from an Azure DevOps Test Plan can be scaffolded into `.feature` files under `src/features/{app}/`.
+
+### 1. Configure credentials
+
+Copy `.env.example` to `.env` and fill in your values:
+
+```
+ADO_ORG=your-organization
+ADO_PROJECT=your-project
+ADO_PAT=your-personal-access-token
+ADO_PLAN_ID=123
+```
+
+Create the PAT at `https://dev.azure.com/{your-org}/_usersSettings/tokens` with **Test Management (Read)** and **Work Items (Read)** scopes.
+
+### 2. Run the import
+
+```bash
+npm run ado:import -- --app well365
+```
+
+This reads every suite in the configured Test Plan, pulls each Test Case's steps, and writes one `{suite-name}.ado-imported.feature` file per suite under `src/features/{app}/`. Generated scenarios are a starting point — review them, map the imported `Given/And/Then` text to real step definitions in `src/steps/`, and rename/tag scenarios per the project's [Gherkin conventions](.github/copilot-instructions.md).
+

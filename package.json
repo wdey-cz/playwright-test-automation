@@ -8,7 +8,8 @@
     "test:headed": "cross-env HEADLESS=false node src/utils/run-tests-and-report.js",
     "report": "node src/utils/generate-report.js",
     "test:and:report": "node src/utils/run-tests-and-report.js",
-    "playwright:install": "playwright install"
+    "playwright:install": "playwright install",
+    "ado:import": "tsx src/utils/ado/importTestCases.ts"
   },
   "keywords": [],
   "author": "",
@@ -24,5 +25,9 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "fast-xml-parser": "^5.11.0"
   }
 }
