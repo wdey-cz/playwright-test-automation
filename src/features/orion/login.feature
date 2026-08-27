@@ -5,5 +5,5 @@ Feature: Orion Login
 
   Scenario: Login to Orion
     Given I navigate to the Orion login page
-    When I log into Orion with username "vmazharau-vcc@vaticahealth-labs.com" and password "Swsdemotest@1"
+    When I log into Orion with username "vmazharau-vcc@vaticahealth-labs.com" and valid password
     Then I should be logged into Orion

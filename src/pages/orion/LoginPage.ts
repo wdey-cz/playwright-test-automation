@@ -12,7 +12,7 @@ export class LoginPage {
   }
 
   async navigate(): Promise<void> {
-    await this.page.goto('https://qastage.cozeva.com/orion/queue');
+    await this.actions.goto('https://qastage.cozeva.com/orion/queue');
     await this.actions.waitForSelector(this.usernameInput, 15000);
   }
 
@@ -24,6 +24,6 @@ export class LoginPage {
   }
 
   async isLoggedIn(): Promise<boolean> {
-    return this.page.url().includes('/orion/queue');
+    return (await this.actions.getCurrentUrl()).includes('/orion/queue');
   }
 }

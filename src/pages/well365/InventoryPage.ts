@@ -51,23 +51,23 @@ export class DashboardPage {
   }
 
   async isLoggedIn(): Promise<boolean> {
-    return this.page.url().includes('qa.vaticahealth-labs.com/well365');
+    return (await this.actions.getCurrentUrl()).includes('qa.vaticahealth-labs.com/well365');
   }
 
   async selectAllVisits(): Promise<void> {
-    const viewDropdown = this.page.locator('select:has(option#view-1)');
-    await viewDropdown.waitFor({ state: 'visible', timeout: 15000 });
-    await viewDropdown.selectOption({ label: 'All Visits' });
+    const viewDropdown = await this.actions.locator('select:has(option#view-1)');
+    await this.actions.waitForLocator(viewDropdown, 'visible', 15000);
+    await this.actions.selectOptionByLabel('select:has(option#view-1)', 'All Visits');
 
-    const goControls = this.page.locator(
-      'button:has-text("Go"), [role="button"]:has-text("Go"), input[value="Go"]',
-    );
-    await goControls.first().waitFor({ state: 'attached', timeout: 15000 });
+    const goControlsSelector = 'button:has-text("Go"), [role="button"]:has-text("Go"), input[value="Go"]';
+    const goControls = await this.actions.locator(goControlsSelector);
+    await this.actions.waitForLocator(goControls, 'attached', 15000);
 
-    for (let index = 0; index < await goControls.count(); index += 1) {
-      const goControl = goControls.nth(index);
-      if (await goControl.isVisible()) {
-        await goControl.click();
+    const count = await this.actions.getLocatorCount(goControls);
+    for (let index = 0; index < count; index += 1) {
+      const goControl = await this.actions.getLocatorByIndex(goControls, index);
+      if (await this.actions.isLocatorVisible(goControl)) {
+        await this.actions.clickLocator(goControl);
         return;
       }
     }
@@ -76,7 +76,7 @@ export class DashboardPage {
   }
 
   async getCurrentUrl(): Promise<string> {
-    return this.page.url();
+    return this.actions.getCurrentUrl();
   }
 }
 

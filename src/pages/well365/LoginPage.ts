@@ -14,7 +14,7 @@ export class LoginPage {
   }
 
   async navigate(): Promise<void> {
-    await this.page.goto('https://qa.vaticahealth-labs.com/well365/#/');
+    await this.actions.goto('https://qa.vaticahealth-labs.com/well365/#/');
     await this.actions.waitForSelector(this.emailInput, 15000);
   }
 

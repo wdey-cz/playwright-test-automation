@@ -9,11 +9,11 @@ export class NavigatorPage {
   }
 
   async navigate(): Promise<void> {
-    await this.page.goto('https://qastage.cozeva.com/compass/ui/main');
+    await this.actions.goto('https://qastage.cozeva.com/compass/ui/main');
     await this.actions.waitForURL(/\/compass\/ui\/main/, 20000);
   }
 
   async isOnPage(): Promise<boolean> {
-    return this.page.url().includes('/compass/ui/main');
+    return (await this.actions.getCurrentUrl()).includes('/compass/ui/main');
   }
 }

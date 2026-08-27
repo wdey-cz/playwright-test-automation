@@ -8,13 +8,13 @@ Given('I navigate to the Orion login page', async function (this: PlaywrightWorl
   await loginPage.navigate();
 });
 
-When('I log into Orion with username {string} and password {string}', async function (
+When('I log into Orion with username {string} and valid password', async function (
   this: PlaywrightWorld,
   username: string,
-  password: string,
 ) {
   const loginPage = new LoginPage(this.page);
-  await loginPage.login(username, password);
+  const valid = process.env.ORION_VALID_PASSWORD ?? process.env.PASSWORD ?? '';
+  await loginPage.login(username, valid);
 });
 
 Then('I should be logged into Orion', async function (this: PlaywrightWorld) {

@@ -12,7 +12,7 @@ export class LoginPage {
   }
 
   async navigate(): Promise<void> {
-    await this.page.goto('https://qa.vaticahealth-labs.com/compass/ui/');
+    await this.actions.goto('https://qa.vaticahealth-labs.com/compass/ui/');
     await this.actions.waitForSelector(this.usernameInput, 15000);
   }
 
@@ -24,6 +24,6 @@ export class LoginPage {
   }
 
   async isLoggedIn(): Promise<boolean> {
-    return this.page.url().includes('/compass/ui/');
+    return (await this.actions.getCurrentUrl()).includes('/compass/ui/');
   }
 }
