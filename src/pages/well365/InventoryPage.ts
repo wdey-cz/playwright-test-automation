@@ -39,15 +39,15 @@ export class DashboardPage {
     await this.actions.waitForSelector(this.selectSiteDialog, 15000);
 
     // Open and filter the searchable combobox
-    await this.actions.click(this.selectSiteDropdown);
-    await this.actions.fill(this.selectSiteDropdown, siteName);
+    await this.actions.waitForSelectorAndClick(this.selectSiteDropdown);
+    await this.actions.waitForSelectorAndFill(this.selectSiteDropdown, siteName);
 
     // Wait for the matching option and click it
     const option = (await this.actions.locator(this.selectSiteOption)).filter({ hasText: siteName }).first();
     await this.actions.clickLocator(option);
 
     // Confirm selection
-    await this.actions.click(this.selectSiteButton);
+    await this.actions.waitForSelectorAndClick(this.selectSiteButton);
   }
 
   async isLoggedIn(): Promise<boolean> {

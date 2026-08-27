@@ -17,9 +17,9 @@ export class LoginPage {
   }
 
   async login(username: string, password: string): Promise<void> {
-    await this.actions.fill(this.usernameInput, username);
-    await this.actions.fill(this.passwordInput, password);
-    await this.actions.click(this.submitButton);
+    await this.actions.waitForSelectorAndFill(this.usernameInput, username);
+    await this.actions.waitForSelectorAndFill(this.passwordInput, password);
+    await this.actions.waitForSelectorAndClick(this.submitButton);
     await this.actions.waitForURL(/\/orion\/queue/, 20000);
   }
 

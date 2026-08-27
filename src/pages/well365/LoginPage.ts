@@ -19,15 +19,15 @@ export class LoginPage {
   }
 
   async enterEmail(email: string): Promise<void> {
-    await this.actions.fill(this.emailInput, email);
+    await this.actions.waitForSelectorAndFill(this.emailInput, email);
   }
 
   async enterPassword(password: string): Promise<void> {
-    await this.actions.fill(this.passwordInput, password);
+    await this.actions.waitForSelectorAndFill(this.passwordInput, password);
   }
 
   async clickContinue(): Promise<void> {
-    await this.actions.click(this.continueButton);
+    await this.actions.waitForSelectorAndClick(this.continueButton);
   }
 
   async waitForPasswordStep(): Promise<void> {

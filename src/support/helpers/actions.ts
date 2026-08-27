@@ -19,6 +19,21 @@ export class Actions {
     await this.page.waitForSelector(selector, { timeout });
   }
 
+  async waitForSelectorAndClick(selector: string, timeout = 10000): Promise<void> {
+    await this.waitForSelector(selector, timeout);
+    await this.click(selector);
+  }
+
+  async waitForSelectorAndFill(selector: string, value: string, timeout = 10000): Promise<void> {
+    await this.waitForSelector(selector, timeout);
+    await this.fill(selector, value);
+  }
+
+  async waitForSelectorAndType(selector: string, text: string, timeout = 10000): Promise<void> {
+    await this.waitForSelector(selector, timeout);
+    await this.type(selector, text);
+  }
+
   async waitForURL(pattern: string | RegExp, timeout = 20000): Promise<void> {
     await this.page.waitForURL(pattern, { timeout });
   }
