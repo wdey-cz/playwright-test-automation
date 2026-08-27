@@ -3,6 +3,10 @@ import { Page, Locator } from '@playwright/test';
 export class Actions {
   constructor(private readonly page: Page) {}
 
+  decript(value: string): string {
+    return Buffer.from(value, 'base64').toString('utf8');
+  }
+
   async click(selector: string): Promise<void> {
     await this.page.click(selector);
   }
@@ -110,12 +114,14 @@ export class Actions {
 
       default:
         enviroment["compassUrl"] = 'https://qa.vaticahealth-labs.com/compass/ui/';
-        enviroment["urlTasc"] = 'https://qastage.cozeva.com/orion/queue';
+        enviroment["orionUrl"] = 'https://qastage.cozeva.com/orion/queue';
         enviroment["dbServerUrlWell365"] = 'lev-sql-lowers-re1-md.0154f3fe5c7b.database.windows.net';        
         //console.log("[" + (parseInt(process.env.CUCUMBER_WORKER_ID) + 1) + "] Open " + enviroment.urlWell365 + " Env for well365 or " + enviroment.urlTasc + " for Tasc");
         break
     }return enviroment
   };
+
+  
 
 }
 

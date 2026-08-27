@@ -2,6 +2,7 @@ import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PlaywrightWorld } from '../support/world';
 import { LoginPage } from '../pages/orion/LoginPage';
+import { Actions } from '../support/helpers/actions';
 
 Given('I navigate to the Orion login page', async function (this: PlaywrightWorld) {
   const loginPage = new LoginPage(this.page);
@@ -14,7 +15,8 @@ When('I log into Orion with username {string} and valid password', async functio
 ) {
   const loginPage = new LoginPage(this.page);
   const valid = process.env.ORION_VALID_PASSWORD ?? process.env.PASSWORD ?? '';
-  await loginPage.login(username, valid);
+  const password = new Actions(this.page).decript(valid);
+  await loginPage.login(username, password);
 });
 
 Then('I should be logged into Orion', async function (this: PlaywrightWorld) {

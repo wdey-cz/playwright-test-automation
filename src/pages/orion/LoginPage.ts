@@ -2,9 +2,9 @@ import { Page } from '@playwright/test';
 import { Actions } from '../../support/helpers/actions';
 
 export class LoginPage {
-  private readonly usernameInput = 'input[name="username"], input[type="email"]';
+  private readonly usernameInput = 'input[name="username"], input.auth0-lock-input[type="email"]';
   private readonly passwordInput = 'input[name="password"], input[type="password"]';
-  private readonly submitButton = 'button[type="submit"], input[type="submit"]';
+  private readonly submitButton = 'button.auth0-lock-submit';
   private readonly actions: Actions;
 
   constructor(private readonly page: Page) {
@@ -12,7 +12,7 @@ export class LoginPage {
   }
 
   async navigate(): Promise<void> {
-    await this.actions.goto('https://qastage.cozeva.com/orion/queue');
+    await this.actions.goto((await this.actions.getEnviromentData())['orionUrl']);
     await this.actions.waitForSelector(this.usernameInput, 15000);
   }
 
