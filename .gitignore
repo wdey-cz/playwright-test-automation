@@ -3,4 +3,9 @@ dist/
 reports/
 test-results/
 .env
+.env.*
+!.env.example
 *.log
+# SM1 runtime artifacts (requirements content; never commit)
+artifacts/
+.claude/settings.local.json
