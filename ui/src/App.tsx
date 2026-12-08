@@ -7,6 +7,7 @@ import { GenerateTab } from './tabs/GenerateTab';
 import { ReviewTab } from './tabs/ReviewTab';
 import { CoverageTab } from './tabs/CoverageTab';
 import { PublishTab } from './tabs/PublishTab';
+import { ExecutionDesignTab } from './tabs/ExecutionDesignTab';
 import { ExecuteTab, ResultsTab } from './tabs/FutureTabs';
 
 export interface AppContext {
@@ -36,7 +37,7 @@ export const useApp = (): AppContext => { const c = useContext(Ctx); if (!c) thr
 
 const TABS = [
   ['overview', 'Overview'], ['analyze', 'Analyze'], ['generate', 'Generate'], ['review', 'Review & Approval'],
-  ['coverage', 'Coverage'], ['publish', 'Publish'], ['execute', 'Execute'], ['results', 'Results'],
+  ['coverage', 'Coverage'], ['publish', 'Publish'], ['execution-design', 'Execution Design'], ['execute', 'Execute'], ['results', 'Results'],
 ] as const;
 export type TabId = (typeof TABS)[number][0];
 
@@ -175,7 +176,7 @@ export function App() {
       </nav>
 
       <main className="main">
-        {!storyId && tab !== 'execute' && tab !== 'results' ? <StartHint /> : (
+        {!storyId && tab !== 'execution-design' && tab !== 'execute' && tab !== 'results' ? <StartHint /> : (
           <>
             {tab === 'overview' && <OverviewTab />}
             {tab === 'analyze' && <AnalyzeTab />}
@@ -183,6 +184,7 @@ export function App() {
             {tab === 'review' && <ReviewTab />}
             {tab === 'coverage' && <CoverageTab />}
             {tab === 'publish' && <PublishTab />}
+            {tab === 'execution-design' && <ExecutionDesignTab />}
             {tab === 'execute' && <ExecuteTab />}
             {tab === 'results' && <ResultsTab />}
           </>

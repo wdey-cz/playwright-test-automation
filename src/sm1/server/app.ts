@@ -16,6 +16,7 @@ import { listRuns, listStories, readRunView, RunLoadError } from '../publish/run
 import { assertPublicationId, assertRunId, assertStoryId, hashOf, PUBLICATION_ID, RUN_ID, StaleRevisionError, StoreError } from '../publish/store';
 import { defaultActor, ResolutionKind, WorkspaceError, WorkspaceService } from '../publish/workspace';
 import { runClaude, type ClaudeRunOutcome, type ClaudeRunRequest } from '../runtime/claude';
+import { executionDesignRouter } from './executionDesign';
 import { JobConflictError, JobManager, type JobContext, type JobOutcome } from './jobs';
 import { CSRF_HEADER, securityHeaders, sessionGuard, type SessionSecrets } from './security';
 import { listPublications, overviewView, sourceView, workspaceView } from './views';
@@ -447,6 +448,8 @@ export function createApp(deps: ServerDeps) {
     });
     res.status(202).json(job);
   });
+
+  api.use('/execution-design', executionDesignRouter(config.artifactRoot));
 
   app.use('/api', api);
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Unknown API endpoint.' }); });
