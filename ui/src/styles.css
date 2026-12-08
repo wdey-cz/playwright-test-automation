@@ -102,3 +102,12 @@ body > #root > .alert { margin: .5rem 1rem; }
 @keyframes pulse { from { opacity: .2; } to { opacity: 1; } }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(40rem, 100vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -4px 0 16px rgba(0,0,0,.1); padding: 1rem; overflow: auto; z-index: 20; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+
+/* Execution Design: Test Resources subsection (lightweight, inside the suite card). */
+.resources { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .5rem; }
+.resources h4 { margin: 0 0 .1rem; color: var(--ink); }
+.resources-list { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+.resources-row { display: flex; align-items: center; gap: .5rem; }
+.resources-row input { flex: 1 1 auto; min-width: 0; width: 100%; height: 2rem; box-sizing: border-box; }
+.resources-row button { flex: 0 0 2rem; width: 2rem; height: 2rem; padding: 0; line-height: 1; font-size: 1.1rem; }
+.resources-row select { flex: 0 0 11rem; width: 11rem; height: 2rem; box-sizing: border-box; }
